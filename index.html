@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Rutina Gym</title>
+
+<!-- Chart.js para gráficas -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: linear-gradient(180deg, #000, #121212);
+  color: white;
+}
+
+body.claro {
+  background: linear-gradient(180deg, #f5f7fa, #c3cfe2);
+  color: black;
+}
+
+h2, h3 {
+  text-align: center;
+  color: #00e0ff;
+}
+
+body.claro h2, body.claro h3 {
+  color: #0066cc;
+}
+
+button, select {
+  background: rgba(255,255,255,0.15);
+  border: none;
+  padding: 10px 14px;
+  border-radius: 14px;
+  color: white;
+  font-weight: 600;
+}
+
+body.claro button,
+body.claro select {
+  background: #eee;
+  color: black;
+}
+
+.ejercicio {
+  background: rgba(255,255,255,0.12);
+  padding: 14px;
+  border-radius: 18px;
+  margin-bottom: 12px;
+}
+
+body.claro .ejercicio {
+  background: rgba(255,255,255,0.9);
+}
+
+input {
+  width: 80px;
+  padding: 6px;
+  border-radius: 8px;
+  border: none;
+}
+
+#calendario button {
+  min-width: 48px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🏋️ Mi Rutina 5 Días</h2>
+
+<div style="text-align:center; margin-bottom:10px;">
+  <button onclick="toggleModo()">🌙 / ☀️</button>
+</div>
+
+<div style="text-align:center; margin-bottom:15px;">
+  <select id="selectorDia" onchange="cambiarDia()">
+    <option value="">📅 Elegir día</option>
+    <option value="1">Lunes</option>
+    <option value="2">Martes</option>
+    <option value="3">Miércoles</option>
+    <option value="4">Jueves</option>
+    <option value="5">Viernes</option>
+  </select>
+</div>
+
+<h3 id="tituloDia"></h3>
+
+<div id="rutina"></div>
+
+<h3>📆 Calendario semanal</h3>
+<div id="calendario" style="display:flex; gap:10px; justify-content:center;"></div>
+
+<h3>📊 Resumen por músculo</h3>
+<div id="resumenMusculo"></div>
+
+<h3>📈 Progreso (automático)</h3>
+<canvas id="grafica" height="200"></canvas>
+
+<script src="app.js"></script>
+</body>
+</html>
